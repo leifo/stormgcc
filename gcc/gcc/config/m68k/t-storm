@@ -1,0 +1,22 @@
+# Makefile fragment for Storm target.
+
+# Each compilation environment (GCC, SAS/C, StormC, etc) provides its
+# own equivalent of the UNIX /usr/include tree.  For gcc, the standard headers
+# are in /gg/include and system specific headers are in /gg/os-include.
+# Use these paths for fixincludes.
+
+SYSTEM_HEADER_DIR = /gg/include
+
+# Extra object file linked to the cc1* executables.
+storm.o: $(srcdir)/config/m68k/storm.c $(CONFIG_H)
+	$(CC) -c $(ALL_CFLAGS) $(ALL_CPPFLAGS) $(INCLUDES) $<
+
+stormsupport.o: $(srcdir)/config/stormsupport.c $(CONFIG_H)
+	$(CC) -c $(ALL_CFLAGS) $(ALL_CPPFLAGS) $(INCLUDES) $<
+
+# We don't need a libgcc1, it's all in our own H&P-libs.
+
+LIBGCC1 =
+CROSS_LIBGCC1 =
+
+### end-GG-local

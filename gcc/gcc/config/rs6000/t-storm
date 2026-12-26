@@ -1,0 +1,32 @@
+# Makefile fragment for AmigaOS target.
+
+# Do not build libgcc1.
+LIBGCC1 =
+CROSS_LIBGCC1 =
+
+# These are really part of libgcc1, but this will cause them to be
+# built correctly, so... [taken from t-sparclite]
+LIB2FUNCS_EXTRA = fp-bit.c dp-bit.c
+
+dp-bit.c: $(srcdir)/config/fp-bit.c
+	cat $(srcdir)/config/fp-bit.c > dp-bit.c
+
+fp-bit.c: $(srcdir)/config/fp-bit.c
+	echo '#define FLOAT' > fp-bit.c
+	cat $(srcdir)/config/fp-bit.c >> fp-bit.c
+
+# Each compilation environment (Dice, GCC, SAS/C, vbcc, etc) provides its
+# own equivalent of the UNIX /usr/include tree.  For gcc, the standard headers
+# are in GG:include and system specific headers are in GG:os-include.
+# Use these paths for fixincludes.
+
+SYSTEM_HEADER_DIR = /gg/include
+OTHER_FIXINCLUDES_DIRS = /gg/os-include
+
+# Extra object file linked to the cc1* executables.
+storm.o: $(srcdir)/config/rs6000/storm.c $(CONFIG_H)
+	$(CC) -c $(ALL_CFLAGS) $(ALL_CPPFLAGS) $(INCLUDES) $<
+
+stormsupport.o: $(srcdir)/config/stormsupport.c $(CONFIG_H)
+	$(CC) -c $(ALL_CFLAGS) $(ALL_CPPFLAGS) $(INCLUDES) $<
+

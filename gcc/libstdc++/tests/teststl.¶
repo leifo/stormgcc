@@ -1,0 +1,299 @@
+Storm Shell Project (0018)
+Settings (Start)
+C/C++ Environment
+"StormC:include"
+0
+"StormC:stl"
+1
+Includepath (End)
+0 "" 80
+1 "ram:objects"
+1 0 "makelog.txt"
+""
+0
+0 0
+0
+0 0
+C/C++ Preprozessor
+0 "NDEBUG" ""
+0
+Defines (End)
+1 1 1
+0 0
+C/C++ Options
+1 1 1 2 1 0 0 0 1 0 0 0 0 0 0
+0 0 0
+0
+0 1 0
+C/C++ Optimizer
+9
+C/C++ Warnings
+1 1 1 1 1 1 0 1
+0 0
+GCC Options (1)
+0 "NDEBUG" ""
+0
+Defines (End)
+1 0 0 1 0
+3 0 0 1 1 1 0
+0 2 0 0 2
+0 0 1 0 1 0 0
+1 0 0 0
+0 ""
+2 0 0 0
+1 0 0 1 0 1 0 1 0 1
+1 1 0 1 0 1
+0 1 1 1 1 0 0
+1 0 0 0 0
+Assembler
+0 ""
+0 "CON://640/200/Storm Assembler/AUTO/WAIT/SCREEN StormScreen"
+0 0
+0 1 60 0 1 0 0 20 0
+Sets (End)
+0 1 0 0 0 2 1 0 0
+1 1 1 1 0 0 0 0 0
+1 0
+0 0 0 0 0
+Linker
+0 0 "PROGDIR:startup.o" 0 0 1 0 1 0 0
+"StormC:lib/" 0 "StormC:lib/logfile" 0 0 0
+0 "_WizardSurface"
+0 0 50 0 50 0 50 0 0
+0 0 0 0 0 0 0 0
+Run
+100 "" "" "" 0
+""
+
+1 "CON://400/180/Storm Console/AUTO/WAIT/SCREEN StormScreen" "RAM:Output" "RAM:Input"
+1 0
+0 0 0 "" ""
+Settings (End)
+Storm Shell Project (Custom Sections End)
+Section
+1000 1 120
+"C++ Sources"
+100
+""
+"#?.(cc|cpp)"
+1 ""
+1 ""
+1 ""
+1 1 1 0
+4
+File
+1000 "tvector.cc"
+"tvector.cc"
+"/////Developing/StormC4/stl/vector.h"
+"/////Developing/StormC4/stl/algobase.h"
+"/////Developing/StormC4/stl/pair.h"
+"/////Developing/StormC4/stl/stl_config.h"
+"/////Developing/StormC4/stl/stl_relops.h"
+"/////Developing/StormC4/stl/stl_pair.h"
+"/////Developing/StormC4/stl/iterator.h"
+"/////Developing/StormC4/stl/function.h"
+"/////Developing/StormC4/stl/stl_function.h"
+"/////Developing/StormC4/stl/stl_iterator.h"
+"/////Developing/StormC4/stl/type_traits.h"
+"/////Developing/StormC4/stl/stl_construct.h"
+"/////Developing/StormC4/stl/stl_raw_storage_iter.h"
+"/////Developing/StormC4/stl/stl_algobase.h"
+"/////Developing/StormC4/stl/stl_uninitialized.h"
+"/////Developing/StormC4/stl/alloc.h"
+"/////Developing/StormC4/stl/stl_alloc.h"
+"/////Developing/StormC4/stl/stl_vector.h"
+"/////Developing/StormC4/stl/algo.h"
+"/////Developing/StormC4/stl/tempbuf.h"
+"/////Developing/StormC4/stl/stl_tempbuf.h"
+"/////Developing/StormC4/stl/stl_algo.h"
+"/////Developing/StormC4/stl/stl_heap.h"
+"/////Developing/StormC4/stl/stl_numeric.h"
+Storm Shell Project (Dependencies)
+"ram:objects/tvector.o" "ram:objects/tvector.debug"
+""
+1 1
+Section
+2 1 95
+0 1 1 0
+2
+File
+2 "Work:Developing/StormC4/stl/vector.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/algobase.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/pair.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_config.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_relops.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_pair.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/iterator.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/function.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_function.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_iterator.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/type_traits.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_construct.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_raw_storage_iter.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_algobase.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_uninitialized.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/alloc.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_alloc.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_vector.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/algo.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/tempbuf.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_tempbuf.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_algo.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_heap.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+2 "Work:Developing/StormC4/stl/stl_numeric.h"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+Section
+10 1 40
+0 0 0 0
+7
+File
+10 "teststl"
+"teststl"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+Section
+5 1 -50
+0 0 0 0
+7
+File
+5 "storm.lib"
+"storm.lib"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+5 "amiga.lib"
+"amiga.lib"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+File
+5 "debug.lib"
+"debug.lib"
+Storm Shell Project (Dependencies)
+"" ""
+""
+0 0
+Storm Shell Project (End)
