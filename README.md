@@ -5,6 +5,13 @@ Historical sources from the GNU_Sources drawer on the December 2000 StormC 4 Pro
 - `gcc/` is the unmodified `gcc/src/` tree from StormGCC, based on GCC 2.95.2.
 - `binutils/` is the unmodified `binutils/src/` tree, based on GNU Binutils 2.9.1.
 
+## Experimental Linux cross-build
+
+Build the PowerOpen C backend for WarpOS with `bash cross/build.sh`.
+See [Cross-compiling for WarpOS](cross/README.md) for the host changes,
+smoke test, ALynx 2 integration and known limits. The script works on
+a copy of the archived sources.
+
 ## Original Aminet archives
 
 Aminet hosts the original archives, including the historical build directories and accompanying files. The SHA-256 values below are for the unmodified downloads.
