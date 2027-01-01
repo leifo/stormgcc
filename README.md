@@ -12,6 +12,14 @@ See [Cross-compiling for WarpOS](cross/README.md) for the host changes,
 smoke test, ALynx 2 integration and known limits. The script works on
 a copy of the archived sources.
 
+## GCC 16.2 WarpOS prototype
+
+The [new C cross compiler](warpos16/README.md) builds GCC 16.2.0 for
+`powerpc-unknown-warpos`. Its first test links GCC 16 ELF and StormGCC
+2.95.2 Hunk objects into one Amiga program with indirect callbacks and
+variadic doubles in both directions. The optional ALynx 2 check builds
+the Test 1 HTTP profile from source. Hardware validation is still open.
+
 ## Original Aminet archives
 
 Aminet hosts the original archives, including the historical build directories and accompanying files. The SHA-256 values below are for the unmodified downloads.

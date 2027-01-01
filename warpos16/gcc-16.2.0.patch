@@ -1,0 +1,149 @@
+--- a/config.sub
++++ b/config.sub
+@@ -1725,7 +1725,7 @@
+ 	     | hiux* | abug | nacl* | netware* | windows* \
+ 	     | os9* | macos* | osx* | ios* \
+ 	     | mpw* | magic* | mmixware* | mon960* | lnews* \
+-	     | amigaos* | amigados* | msdos* | newsos* | unicos* | aof* \
++	     | warpos* | amigaos* | amigados* | msdos* | newsos* | unicos* | aof* \
+ 	     | aos* | aros* | cloudabi* | sortix* | twizzler* \
+ 	     | nindy* | vxsim* | vxworks* | ebmon* | hms* | mvs* \
+ 	     | clix* | riscos* | uniplus* | iris* | isc* | rtu* | xenix* \
+--- a/gcc/config/rs6000/rs6000-logue.cc
++++ b/gcc/config/rs6000/rs6000-logue.cc
+@@ -344,7 +344,8 @@
+   /* Define cutoff for using out-of-line functions to save registers.  */
+   if (DEFAULT_ABI == ABI_V4 || TARGET_ELF)
+     {
+-      if (!optimize_size)
++      /* WarpOS does not provide the ELF register save/restore helpers.  */
++      if (!optimize_size || TARGET_WARPOS)
+ 	{
+ 	  strategy |= SAVE_INLINE_FPRS | REST_INLINE_FPRS;
+ 	  strategy |= SAVE_INLINE_GPRS | REST_INLINE_GPRS;
+--- a/gcc/config/rs6000/rs6000.cc
++++ b/gcc/config/rs6000/rs6000.cc
+@@ -4688,7 +4688,7 @@
+ 	targetm.calls.split_complex_arg = NULL;
+ 
+       /* The AIX and ELFv1 ABIs define standard function descriptors.  */
+-      if (DEFAULT_ABI == ABI_AIX)
++      if (DEFAULT_ABI == ABI_AIX && !TARGET_WARPOS)
+ 	targetm.calls.custom_function_descriptors = 0;
+     }
+ 
+@@ -14976,7 +14976,10 @@
+ 	      fprintf (file, "+");
+ 	    output_addr_const (file, const_cast<rtx> (tocrel_offset_oac));
+ 	  }
+-	if (!TARGET_AIX || (TARGET_ELF && TARGET_MINIMAL_TOC))
++	if (TARGET_WARPOS)
++	  /* vlink resolves this displacement from _LinkerDB in r2.  */
++	  fputs ("@sdarel", file);
++	else if (!TARGET_AIX || (TARGET_ELF && TARGET_MINIMAL_TOC))
+ 	  {
+ 	    putc ('-', file);
+ 	    assemble_name (file, toc_label_name);
+@@ -15200,7 +15203,7 @@
+   char *s = str;
+   const char *ptrload = TARGET_64BIT ? "d" : "wz";
+ 
+-  if (DEFAULT_ABI == ABI_AIX)
++  if (DEFAULT_ABI == ABI_AIX && !TARGET_WARPOS)
+     s += sprintf (s,
+ 		  "l%s 2,%%%u\n\t",
+ 		  ptrload, funop + 3);
+@@ -15251,7 +15254,7 @@
+       else
+ 	sprintf (s, "beq%%T%ul-", funop);
+     }
+-  else if (DEFAULT_ABI == ABI_AIX)
++  else if (DEFAULT_ABI == ABI_AIX && !TARGET_WARPOS)
+     {
+       if (speculate)
+ 	sprintf (s,
+@@ -21040,7 +21043,7 @@
+ 
+   if (first
+       && TREE_CODE (decl) == FUNCTION_DECL
+-      && !TARGET_AIX
++      && !TARGET_AIX && !TARGET_WARPOS
+       && DEFAULT_ABI == ABI_AIX)
+     {
+       rtx sym_ref = XEXP (rtl, 0);
+@@ -21540,7 +21543,7 @@
+       putc ('\n', file);
+     }
+ 
+-  if (DEFAULT_ABI == ABI_AIX)
++  if (DEFAULT_ABI == ABI_AIX && !TARGET_WARPOS)
+     {
+       const char *desc_name, *orig_name;
+ 
+@@ -26155,9 +26158,16 @@
+ 	is_pltseq_longcall = true;
+     }
+ 
+-  /* Handle indirect calls.  */
+-  if (!SYMBOL_REF_P (func)
+-      || (DEFAULT_ABI == ABI_AIX && !SYMBOL_REF_FUNCTION_P (func)))
++  /* WarpOS callbacks share the caller's TOC and point directly at code.
++     Reuse the plain indirect-call patterns with PowerOpen arguments.  */
++  if (TARGET_WARPOS && !SYMBOL_REF_P (func))
++    {
++      func_addr = gen_rtx_REG (Pmode, CTR_REGNO);
++      emit_move_insn (func_addr, force_reg (Pmode, func));
++      abi_reg = toc_reg;
++    }
++  else if (!SYMBOL_REF_P (func)
++	   || (DEFAULT_ABI == ABI_AIX && !SYMBOL_REF_FUNCTION_P (func)))
+     {
+       if (!rs6000_pcrel_p ())
+ 	{
+--- a/gcc/config/rs6000/rs6000.h
++++ b/gcc/config/rs6000/rs6000.h
+@@ -45,6 +45,9 @@
+ #define TARGET_AIX 0
+ #endif
+ 
++/* The WarpOS PowerOpen variant uses code addresses for callbacks.  */
++#define TARGET_WARPOS 0
++
+ #ifndef TARGET_AIX_OS
+ #define TARGET_AIX_OS 0
+ #endif
+--- a/gcc/config/rs6000/rs6000.md
++++ b/gcc/config/rs6000/rs6000.md
+@@ -11550,7 +11550,7 @@
+ 	 (match_operand 1))
+    (use (match_operand:SI 2 "immediate_operand" "n,n,n"))
+    (clobber (reg:P LR_REGNO))]
+-  "DEFAULT_ABI == ABI_V4
++  "TARGET_WARPOS || DEFAULT_ABI == ABI_V4
+    || DEFAULT_ABI == ABI_DARWIN"
+ {
+   if (INTVAL (operands[2]) & CALL_V4_SET_FP_ARGS)
+@@ -11620,7 +11620,7 @@
+ 	      (match_operand:P 2 "unspec_tls" "")))
+    (use (match_operand:SI 3 "immediate_operand" "n,n,n"))
+    (clobber (reg:P LR_REGNO))]
+-  "DEFAULT_ABI == ABI_V4
++  "TARGET_WARPOS || DEFAULT_ABI == ABI_V4
+    || DEFAULT_ABI == ABI_DARWIN"
+ {
+   if (INTVAL (operands[3]) & CALL_V4_SET_FP_ARGS)
+--- a/gcc/config.gcc
++++ b/gcc/config.gcc
+@@ -3108,6 +3108,12 @@
+ 	tmake_file="rs6000/t-fprules rs6000/t-ppcgas rs6000/t-ppccomm"
+ 	use_gcc_stdint=wrap
+ 	;;
++powerpc-*-warpos*)
++	tm_file="${tm_file} elfos.h gnu-user.h freebsd-spec.h newlib-stdint.h rs6000/sysv4.h rs6000/warpos.h"
++	extra_options="${extra_options} rs6000/sysv4.opt"
++	tmake_file="rs6000/t-ppccomm"
++	use_gcc_stdint=provide
++	;;
+ powerpc-*-elf*)
+ 	tm_file="${tm_file} elfos.h gnu-user.h freebsd-spec.h newlib-stdint.h rs6000/sysv4.h"
+ 	extra_options="${extra_options} rs6000/sysv4.opt"
