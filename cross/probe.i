@@ -9,3 +9,5 @@ unsigned storm_probe(const unsigned char *s, unsigned n)
         sum += *s++;
     return sum;
 }
+double storm_probe_double(void) { return 6.25; }
+double storm_probe_one(void) { return 1.0; }

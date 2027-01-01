@@ -7,7 +7,7 @@ application is the [ALynx 2 WarpOS port](https://github.com/leifo/alynx2/tree/ly
 
 ## Build and check
 
-Tested on x86-64 Debian 13 with GCC 14.2, GNU Make, Bash and standard
+Tested on x86-64 Debian 13 with GCC 14.2, GNU Make, Bash, patch and standard
 Unix build tools. Use a fresh output directory with no spaces. The
 script creates it and refuses to reuse it. It needs no Amiga SDK.
 
@@ -21,7 +21,8 @@ An optional first argument to build.sh replaces `build-cross`.
 The build checks the reported target and compiles a small checksum loop.
 The declarations in probe.i require 32-bit integers and pointers and
 a ten-byte structure containing a pointer, a short and another pointer.
-The script checks the emitted entry label and return instruction.
+The script checks the emitted entry label and return instruction, plus
+the high words of the double literals 6.25 and 1.0.
 Inspect `build-cross/build/{configure,ib,gen,make,probe}.log` for problems.
 
 ## What changed on the host
@@ -30,6 +31,14 @@ Inspect `build-cross/build/{configure,ib,gen,make,probe}.log` for problems.
   replaces gcc/config/stormsupport.c with stormsupport-linux.c. The
   adapter uses Linux paths and provides empty StormShell/ARexx reporting
   hooks. Diagnostics from the compiler remain on stderr.
+- On the GCC 16.2 branch, `linux-real.patch` also fixes the host's
+  handling of floating-point constants. Each RTL slot can hold a
+  64-bit pointer. The two 32-bit words of a floating constant occupy
+  separate slots. Copying eight contiguous bytes lost the high word
+  of 6.25 in a function returning that value. Access the slots
+  individually when reading the constant, comparing constant-pool
+  entries and initializing cached values. Keep the historical integer
+  widths. The archived sources stay untouched.
 - A clean checkout can otherwise trigger Autoconf or Bison when file
   timestamps differ. Normalize timestamps on the copy, then use the
   parser shipped with StormGCC. Generate genrtl.h and tree-check.h before
@@ -57,3 +66,8 @@ code followed by PPC browser code. Both ALynx Test 1 builds linked.
 The application tests use simulated OS services. Hardware execution,
 cache behavior, a wider compiler test suite and mixed-toolchain ABI
 coverage remain open. No performance conclusions follow from these tests.
+
+The host fix changes some generated code. For byte comparisons with the
+original ALynx Test 1 use [the historical cross-build](https://github.com/leifo/stormgcc/tree/6a3795d209271546cb487ef1d1e87fc2cffb737c/cross).
+The [mixed WarpOS probe](../warpos16/) exercises the fixed compiler
+against GCC 16.2.

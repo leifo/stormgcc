@@ -9,6 +9,7 @@ cd "$out"
 case "$PWD" in *[[:space:]]*) echo 'Use a build path without spaces' >&2; exit 1;; esac
 cp -R "$here/../gcc" src
 cp "$here/stormsupport-linux.c" src/gcc/config/stormsupport.c
+patch --batch --fuzz=0 -d src/gcc -p1 < "$here/linux-real.patch"
 find src -type f -exec touch -t 200101010000.00 {} +
 # Use the shipped parser, including on checkouts with ambiguous timestamps.
 touch src/gcc/c-parse.y
@@ -29,4 +30,7 @@ make -j"${JOBS:-4}" -C gcc cc1 >make.log 2>&1
 grep -F 'powerpc-unknown-storm' probe.log
 grep -q '^_storm_probe:' probe.s
 grep -q 'blr' probe.s
+# High words of 6.25 and 1.0, including the cached RTL constant.
+grep -Eq '^[[:space:]]*\.long[[:space:]]+1075380224$' probe.s
+grep -Eq '^[[:space:]]*\.long[[:space:]]+1072693248$' probe.s
 echo "$PWD/gcc/cc1"
