@@ -17,8 +17,10 @@ a copy of the archived sources.
 The [new C cross compiler](warpos16/README.md) builds GCC 16.2.0 for
 `powerpc-unknown-warpos`. Its first test links GCC 16 ELF and StormGCC
 2.95.2 Hunk objects into one Amiga program with indirect callbacks and
-variadic doubles in both directions. The optional ALynx 2 check builds
-the Test 1 HTTP profile from source. Hardware validation is still open.
+variadic doubles in both directions. The [ALynx 2 check](warpos16/alynx/README.md)
+builds the Test 1 HTTP profile with or without link-time optimization.
+The [A4000 logs](warpos16/results/2027-01-01-a4000/) cover the mixed ABI
+probe and 23 local ALynx invocations across nine executables.
 
 ## Original Aminet archives
 

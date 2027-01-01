@@ -1,0 +1,626 @@
+ALynx 2 - WarpOS Test 1 HTTP
+
+=== BEGIN 23 checks ===
+
+[01/23] ALynx-Storm   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[01/23] RC 0
+
+[02/23] ALynx-O1   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[02/23] RC 0
+
+[03/23] ALynx-O2   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[03/23] RC 0
+
+[04/23] ALynx-O3   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[04/23] RC 0
+
+[05/23] ALynx-Os   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[05/23] RC 0
+
+[06/23] ALynx-O1-LTO   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[06/23] RC 0
+
+[07/23] ALynx-O2-LTO   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[07/23] RC 0
+
+[08/23] ALynx-O3-LTO   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[08/23] RC 0
+
+[09/23] ALynx-Os-LTO   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[09/23] RC 0
+
+[10/23] ALynx-O2   -version
+ALynx 2 PPC HTTP / Lynx Version 2.9.3 (26 May 2026)
+libwww-FM 2.14
+Built on amigaos (Dec 31 2026 09:19:19).
+
+Copyrights held by the Lynx Developers Group,
+the University of Kansas, CERN, and other contributors.
+Distributed under the GNU General Public License (Version 2).
+See https://lynx.invisible-island.net/ and the online help for more information.
+
+
+[10/23] RC 0
+
+[11/23] ALynx-O2   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[11/23] RC 0
+
+[12/23] ALynx-O2   TestGuide
+
+                                 Guide contents
+
+Open the chapter
+
+[12/23] RC 0
+
+[13/23] ALynx-O2   Test.doc
+
+TABLE OF CONTENTS
+
+sample.library/Open
+sample.library/Close
+
+sample.library/Open                                       sample.library/Open
+    SYNOPSIS
+        Open(<file>) & Close()
+
+sample.library/Close                                     sample.library/Close
+    SEE ALSO
+        Open(), other.library/Open(), Missing()
+
+[13/23] RC 0
+
+[14/23] ALynx-O2   TestForm.html
+
+                                Local input test
+
+   Name ________________________
+
+   Password ________________________
+
+   Message
+   ________________________________
+   ________________________________
+   ________________________________
+
+   Reset
+
+   Use dummy text only. Click the empty end of each field.
+
+   Display test
+
+[14/23] RC 0
+
+[15/23] ALynx-O2   TestMarkdown.md
+
+   Contents Markdown on the Amiga | Type and colour | Local links | Code |
+   Keyboard
+
+                             Markdown on the Amiga
+
+   Back to the roots. Back on the web. Try the code sample, then use Back
+   to return here. This whole page works offline.
+
+Type and colour
+
+   Plain text, bold text, italic text, inline code and a local HTML link
+   should be easy to tell apart.
+
+     Eight colours go a long way. Resize the Workbench window to see how
+     a longer quotation wraps, then switch back to the Own Screen.
+
+   Umlauts in UTF-8 work too. Grüße von den Oppermännern!
+
+Local links
+
+    1. Visit an AmigaGuide chapter.
+    2. Open the AutoDoc and try a cross-reference.
+    3. Read the version history in Markdown.
+     __________________________________________________________________
+
+Code
+
+/* Leave these characters alone: <b> & **stars** */
+if (version >= 39)
+    puts("Hello Amiga!");
+
+     * A bullet with bold words at the end
+     * A second bullet with a link to the beginning
+          + One level deeper
+
+Keyboard
+
+      Action        Shortcut
+   Workbench     Right Amiga + 1
+   Own Screen    Right Amiga + 2
+   Public Screen Right Amiga + 3
+
+   Raw HTML stays visible as text. <b>This is not bold.</b>
+
+[15/23] RC 0
+
+[16/23] ALynx-O2   example.html
+
+                               ALynx link target
+
+[16/23] RC 0
+
+[17/23] ALynx-Os-LTO   -version
+ALynx 2 PPC HTTP / Lynx Version 2.9.3 (26 May 2026)
+libwww-FM 2.14
+Built on amigaos (Dec 31 2026 09:19:19).
+
+Copyrights held by the Lynx Developers Group,
+the University of Kansas, CERN, and other contributors.
+Distributed under the GNU General Public License (Version 2).
+See https://lynx.invisible-island.net/ and the online help for more information.
+
+
+[17/23] RC 0
+
+[18/23] ALynx-Os-LTO   TestDisplay.html
+
+                              ALynx 2 Display Test
+
+   Resize this window to see these words flow onto new lines. Use the same
+   page while switching between a Workbench window and an own screen.
+
+   Open the second local page. Then use Back to return here.
+
+   Oppermänner, Überblick, Südstrand, Straße.
+
+   Text after script.
+
+Screen mode
+
+   Find the word CyberVision using Find in Page. The text area, status
+   line and seven buttons should each have their own space.
+
+Scrolling
+
+   Make the window shorter and use Space to page down. Try the arrow keys
+   to select the links. A resize should leave the current link selected
+   when it is still visible.
+
+   Go to the last section
+
+End of the display test
+
+   Test Copy Address
+
+   Open the second local page again
+
+   AmigaGuide without extension / AutoDoc / Form
+
+[18/23] RC 0
+
+[19/23] ALynx-Os-LTO   TestGuide
+
+                                 Guide contents
+
+Open the chapter
+
+[19/23] RC 0
+
+[20/23] ALynx-Os-LTO   Test.doc
+
+TABLE OF CONTENTS
+
+sample.library/Open
+sample.library/Close
+
+sample.library/Open                                       sample.library/Open
+    SYNOPSIS
+        Open(<file>) & Close()
+
+sample.library/Close                                     sample.library/Close
+    SEE ALSO
+        Open(), other.library/Open(), Missing()
+
+[20/23] RC 0
+
+[21/23] ALynx-Os-LTO   TestForm.html
+
+                                Local input test
+
+   Name ________________________
+
+   Password ________________________
+
+   Message
+   ________________________________
+   ________________________________
+   ________________________________
+
+   Reset
+
+   Use dummy text only. Click the empty end of each field.
+
+   Display test
+
+[21/23] RC 0
+
+[22/23] ALynx-Os-LTO   TestMarkdown.md
+
+   Contents Markdown on the Amiga | Type and colour | Local links | Code |
+   Keyboard
+
+                             Markdown on the Amiga
+
+   Back to the roots. Back on the web. Try the code sample, then use Back
+   to return here. This whole page works offline.
+
+Type and colour
+
+   Plain text, bold text, italic text, inline code and a local HTML link
+   should be easy to tell apart.
+
+     Eight colours go a long way. Resize the Workbench window to see how
+     a longer quotation wraps, then switch back to the Own Screen.
+
+   Umlauts in UTF-8 work too. Grüße von den Oppermännern!
+
+Local links
+
+    1. Visit an AmigaGuide chapter.
+    2. Open the AutoDoc and try a cross-reference.
+    3. Read the version history in Markdown.
+     __________________________________________________________________
+
+Code
+
+/* Leave these characters alone: <b> & **stars** */
+if (version >= 39)
+    puts("Hello Amiga!");
+
+     * A bullet with bold words at the end
+     * A second bullet with a link to the beginning
+          + One level deeper
+
+Keyboard
+
+      Action        Shortcut
+   Workbench     Right Amiga + 1
+   Own Screen    Right Amiga + 2
+   Public Screen Right Amiga + 3
+
+   Raw HTML stays visible as text. <b>This is not bold.</b>
+
+[22/23] RC 0
+
+[23/23] ALynx-Os-LTO   example.html
+
+                               ALynx link target
+
+[23/23] RC 0
+=== END 23 checks ===

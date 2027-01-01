@@ -1,0 +1,262 @@
+FailAt 5
+Stack 262144
+If NOT EXISTS ALynx-PPC-Log.txt
+  Echo >ALynx-PPC-Log.txt "ALynx 2 - WarpOS Test 1 HTTP"
+EndIf
+Echo >>ALynx-PPC-Log.txt "*N=== BEGIN 23 checks ==="
+Echo "[01/23] ALynx-Storm   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[01/23] ALynx-Storm   TestDisplay.html"
+FailAt 21
+ALynx-Storm >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[01/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 01/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[02/23] ALynx-O1   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[02/23] ALynx-O1   TestDisplay.html"
+FailAt 21
+ALynx-O1 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[02/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 02/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[03/23] ALynx-O2   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[03/23] ALynx-O2   TestDisplay.html"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[03/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 03/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[04/23] ALynx-O3   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[04/23] ALynx-O3   TestDisplay.html"
+FailAt 21
+ALynx-O3 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[04/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 04/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[05/23] ALynx-Os   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[05/23] ALynx-Os   TestDisplay.html"
+FailAt 21
+ALynx-Os >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[05/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 05/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[06/23] ALynx-O1-LTO   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[06/23] ALynx-O1-LTO   TestDisplay.html"
+FailAt 21
+ALynx-O1-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[06/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 06/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[07/23] ALynx-O2-LTO   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[07/23] ALynx-O2-LTO   TestDisplay.html"
+FailAt 21
+ALynx-O2-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[07/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 07/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[08/23] ALynx-O3-LTO   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[08/23] ALynx-O3-LTO   TestDisplay.html"
+FailAt 21
+ALynx-O3-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[08/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 08/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[09/23] ALynx-Os-LTO   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[09/23] ALynx-Os-LTO   TestDisplay.html"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[09/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 09/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[10/23] ALynx-O2   -version"
+Echo >>ALynx-PPC-Log.txt "*N[10/23] ALynx-O2   -version"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist -version
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[10/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 10/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[11/23] ALynx-O2   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[11/23] ALynx-O2   TestDisplay.html"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[11/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 11/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[12/23] ALynx-O2   TestGuide"
+Echo >>ALynx-PPC-Log.txt "*N[12/23] ALynx-O2   TestGuide"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestGuide
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[12/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 12/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[13/23] ALynx-O2   Test.doc"
+Echo >>ALynx-PPC-Log.txt "*N[13/23] ALynx-O2   Test.doc"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist Test.doc
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[13/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 13/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[14/23] ALynx-O2   TestForm.html"
+Echo >>ALynx-PPC-Log.txt "*N[14/23] ALynx-O2   TestForm.html"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestForm.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[14/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 14/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[15/23] ALynx-O2   TestMarkdown.md"
+Echo >>ALynx-PPC-Log.txt "*N[15/23] ALynx-O2   TestMarkdown.md"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestMarkdown.md
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[15/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 15/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[16/23] ALynx-O2   example.html"
+Echo >>ALynx-PPC-Log.txt "*N[16/23] ALynx-O2   example.html"
+FailAt 21
+ALynx-O2 >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist example.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[16/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 16/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[17/23] ALynx-Os-LTO   -version"
+Echo >>ALynx-PPC-Log.txt "*N[17/23] ALynx-Os-LTO   -version"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist -version
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[17/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 17/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[18/23] ALynx-Os-LTO   TestDisplay.html"
+Echo >>ALynx-PPC-Log.txt "*N[18/23] ALynx-Os-LTO   TestDisplay.html"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[18/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 18/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[19/23] ALynx-Os-LTO   TestGuide"
+Echo >>ALynx-PPC-Log.txt "*N[19/23] ALynx-Os-LTO   TestGuide"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestGuide
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[19/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 19/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[20/23] ALynx-Os-LTO   Test.doc"
+Echo >>ALynx-PPC-Log.txt "*N[20/23] ALynx-Os-LTO   Test.doc"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist Test.doc
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[20/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 20/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[21/23] ALynx-Os-LTO   TestForm.html"
+Echo >>ALynx-PPC-Log.txt "*N[21/23] ALynx-Os-LTO   TestForm.html"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestForm.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[21/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 21/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[22/23] ALynx-Os-LTO   TestMarkdown.md"
+Echo >>ALynx-PPC-Log.txt "*N[22/23] ALynx-Os-LTO   TestMarkdown.md"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist TestMarkdown.md
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[22/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 22/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo "[23/23] ALynx-Os-LTO   example.html"
+Echo >>ALynx-PPC-Log.txt "*N[23/23] ALynx-Os-LTO   example.html"
+FailAt 21
+ALynx-Os-LTO >>ALynx-PPC-Log.txt -cfg=PROGDIR:lynx.cfg -dump -nolist example.html
+Set ALynxLogRC $RC
+FailAt 5
+Echo >>ALynx-PPC-Log.txt "*N[23/23] RC $ALynxLogRC"
+If VAL $ALynxLogRC GE 5
+  Echo "Stopped at 23/23 with RC $ALynxLogRC. See ALynx-PPC-Log.txt"
+  Quit $ALynxLogRC
+EndIf
+Echo >>ALynx-PPC-Log.txt "=== END 23 checks ==="
+Echo "23 checks completed. Send ALynx-PPC-Log.txt."
+Unset ALynxLogRC

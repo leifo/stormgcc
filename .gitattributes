@@ -1,3 +1,8 @@
 # Context lines in unified diffs preserve original whitespace.
 cross/linux-real.patch whitespace=-blank-at-eol,-space-before-tab
 warpos16/gcc-16.2.0.patch whitespace=-blank-at-eol,-space-before-tab
+
+# Preserve the original hardware captures and their comparison data.
+warpos16/results/2027-01-01-a4000/*.txt -text
+warpos16/results/2027-01-01-a4000/*.csv -text
+warpos16/results/2027-01-01-a4000/*.sha256 -text

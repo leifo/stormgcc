@@ -1,0 +1,2 @@
+*link:
+%{!r:%eOnly a relocatable PPC intermediate is supported} -m elf32ppc

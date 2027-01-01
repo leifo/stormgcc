@@ -1,0 +1,2 @@
+WarpOS probe: starting two RunPPC calls.
+PASS: both PPC buffer transforms and return values match.

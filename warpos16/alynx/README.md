@@ -30,6 +30,30 @@ and verify Lynx 2.9.3 and MD4C 0.6.0. For an offline build set
 and `v0.6.0`. The output contains `ALynxPPC`, `local.map`, `stage.log`,
 `link.log`, the generated sources and one log per C unit under `obj/`.
 
+## Optimization and LTO
+
+`WARP_OPT` accepts `-O1` (default), `-O2`, `-O3` and `-Os`.
+`WARP_LTO=1` enables LTO for the 171 C files. The default is 0.
+The following example uses a fresh output directory. Run it from the
+StormGCC root with the prerequisites above.
+
+```sh
+WARP_OPT=-Os WARP_LTO=1 JOBS=5 bash warpos16/alynx/check.sh \
+    ../alynx2-test1 ../alynx-os-lto
+```
+
+In LTO mode the compiler writes slim objects under `ir/`. GNU ld and
+the GCC plugin produce a single native `merged.o`. The script checks
+the whole-program analysis and local transformation phases in `lto.log`
+and rejects leftover LTO sections. [warpos-rel.ld](warpos-rel.ld) keeps
+the stack setting and SDK library bases separate from large data sections
+so vlink can place them within range of r2. Only after code generation
+does objcopy redirect calls to the assembly wrappers. vlink combines
+`obj/browser.o`, `obj/abi.o`, startup and the prebuilt SDK libraries.
+
+The [A4000 results](../results/2027-01-01-a4000/) identify the exact
+executables used on hardware and compare their output with emulation.
+
 ## Decisions specific to this profile
 
 - [compile.sh](compile.sh) uses the Test 1 header compatibility defines
@@ -52,7 +76,7 @@ and `v0.6.0`. The output contains `ALynxPPC`, `local.map`, `stage.log`,
   a symbol listing. Test 1's emu.py, startup.py, dump.py and nettest.py
   run unchanged. The emulated OS and socket services are local fakes.
 
-## Observations on 1 January 2027
+## Original -O1 emulation check
 
 Two builds produced the same 1,558,060-byte executable with SHA-256
 `d8dd024f1336ede7a09855a68a13b8784c70b796d2dda9e5c88390cb00bcb2da`.

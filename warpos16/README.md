@@ -7,7 +7,8 @@ by the other. The [ALynx 2 integration check](alynx/README.md) goes further
 and compiles all 171 C files in the Test 1 HTTP profile with GCC 16.
 
 **Status on 1 January 2027** — The mixed probe and the browser passed
-emulated checks. Both need real CyberStormPPC and WarpOS testing.
+on an A4000 with CyberStormPPC. All 23 recorded browser outputs and
+return codes matched the emulator. [Test results and limits](results/2027-01-01-a4000/).
 The compiler runs on Linux. Only the linked programs run on the Amiga.
 
 ## Build the compiler
@@ -41,10 +42,31 @@ The verified build used `CFLAGS='-O0 -g0' CXXFLAGS='-O0 -g0'` to reduce
 host build time. Target optimization is selected separately.
 
 The compiler handles preprocessing, assembly output and ELF32 big-endian
-objects with GNU as. Use `-S` or `-c`. Keep the configured assembler at
-its original path. Final linking uses vlink with the WarpOS SDK. The
-driver rejects an implicit GNU ld link and several incompatible ABI flags.
-See [test.sh](test.sh) for an explicit link command.
+objects with GNU as. Use `-S` or `-c`. Keep the configured assembler and
+linker at their original paths. Final linking uses vlink with the WarpOS
+SDK. The driver rejects an implicit GNU ld link and several incompatible
+ABI flags. See [test.sh](test.sh) for explicit link commands.
+
+## Link-time optimization
+
+The compiler build now enables LTO and linker plugins. Rebuild in a fresh
+directory if the compiler was configured with `--disable-lto`. LTO is
+opt-in for each program. Compile the participating C files with
+`-flto -fno-fat-lto-objects` and the chosen optimization level.
+Use the same compiler and optimization level for the intermediate link.
+
+```sh
+# Example for two C objects compiled with -O2 and the flags above
+"$WARP_CC" -specs="$PWD/warpos16/rel.specs" -r -nostdlib -O2 -mcpu=604 \
+    -flto -fuse-linker-plugin -flinker-output=nolto-rel a.o b.o -o merged.o
+```
+
+[rel.specs](rel.specs) permits only a relocatable PPC ELF link.
+GNU ld loads the GCC plugin, which generates native code before vlink
+combines it with Hunk objects and the WarpOS runtime. Pass `merged.o` to
+vlink in place of the input objects. For large programs the r2 data range
+and SDK calls require extra care. [ALynx](alynx/README.md) shows the
+section layout and when to apply the varargs symbol redirects.
 
 ## Reproduce the mixed test
 
@@ -92,6 +114,8 @@ path may be passed as the first argument to test.sh.
 
 StormGCC compiles [storm.c](tests/storm.c) at `-O1`. GCC 16 compiles
 [modern.c](tests/modern.c) at `-O0`, `-O1`, `-O2`, `-O3` and `-Os`.
+The additional `O2-lto` check sends the modern object through the LTO
+plugin. The StormGCC object stays outside LTO in every case.
 vasm produces the Storm object and GNU as produces the modern object.
 vlink combines them with the 68k launcher, PPC startup and vbcc runtime.
 No assembly adapter sits between the two compilers in the probe.

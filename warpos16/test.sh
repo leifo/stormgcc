@@ -35,15 +35,27 @@ gcc -E -P -nostdinc -undef -D__PPC__ -I"$repo/gcc/gcc/ginclude" \
 grep -F 'powerpc-unknown-storm' storm.log
 vasmppc_std -quiet -m604 -Fhunk -sdreg=2 -opt-branch -nowarn=62 -o storm.o storm.s
 
-for opt in O0 O1 O2 O3 Os; do
-    echo "Testing -$opt"
-    mkdir "$opt"
+for variant in O0 O1 O2 O3 Os O2-lto; do
+    echo "Testing -$variant"
+    mkdir "$variant"
     (
-        cd "$opt"
+        cd "$variant"
+        opt=${variant%-lto}
+        output=modern.o
+        extra=()
+        if [[ $variant == O2-lto ]]; then
+            output=modern.ir.o
+            extra=(-flto -fno-fat-lto-objects -frandom-seed=modern)
+        fi
         "$cc" -std=gnu11 -mcpu=604 -mtraceback=no -ffreestanding -fno-ident \
             -Wall -Wextra -Werror -fno-pic -fno-stack-protector \
             -fno-unwind-tables -fno-asynchronous-unwind-tables "-$opt" \
-            -save-temps=obj -c "$here/tests/modern.c" -o modern.o
+            "${extra[@]}" -save-temps=obj -c "$here/tests/modern.c" -o "$output"
+        if [[ $variant == O2-lto ]]; then
+            "$cc" -specs="$here/rel.specs" -r -nostdlib -O2 -mcpu=604 \
+                -flto -fuse-linker-plugin -flinker-output=nolto-rel \
+                "$output" -o modern.o
+        fi
         vlink -bamigaehf -s -Rstd -Bstatic -Cvbcc -mrel -nostdlib -MWarpABI.map \
             "$lib/warpup.o" ../storm.o modern.o -L"$lib" -lamiga -lm -lvc \
             "$lib/x.o" -o WarpABI

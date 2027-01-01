@@ -30,7 +30,7 @@ mkdir "$out/build"
 cd "$out/build"
 trap 'echo "Failed in $PWD. Check configure.log, make.log and install.log." >&2' ERR
 "$src/configure" "$@" --target="$target" --prefix="$out/install" \
-    --enable-languages=c --disable-bootstrap --disable-lto --without-headers \
+    --enable-languages=c --disable-bootstrap --enable-lto --enable-plugin --without-zstd --without-headers \
     --disable-libssp --disable-multilib --disable-analyzer --disable-nls \
     --disable-werror --enable-checking=release --disable-libquadmath \
     --disable-libgomp --with-cpu=604 --with-gnu-as --with-gnu-ld \
