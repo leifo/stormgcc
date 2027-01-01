@@ -1,0 +1,17 @@
+FailAt 5
+Stack 262144
+Echo "1/7  Version"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist -version
+Echo "2/7  HTML"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist TestDisplay.html
+Echo "3/7  AmigaGuide"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist TestGuide
+Echo "4/7  AutoDoc"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist Test.doc
+Echo "5/7  Form"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist TestForm.html
+Echo "6/7  Markdown"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist TestMarkdown.md
+Echo "7/7  Link target"
+ALynxPPC -cfg=PROGDIR:lynx.cfg -dump -nolist example.html
+Echo "All seven commands returned below RC 5. Check the text above."
